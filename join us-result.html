@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Result</title>
+  <link rel="icon" href="./favicon.png">
+</head>
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:linear-gradient(135deg,#f12f6a,#4766ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.result-card{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  width:400px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+.result-card h2{
+  margin-bottom:20px;
+  color:#4766ff;
+}
+
+.message-box{
+  background:#f5f7fa;
+  padding:15px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.back-btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:10px 25px;
+  border-radius:30px;
+  text-decoration:none;
+  background:linear-gradient(to right,#f12f6a,#4766ff);
+  color:white;}
+</style>
+<body>
+
+<div class="result-card">
+  <h2>Application Received 🎉</h2>
+
+  <p><strong>Name:</strong> <span id="showName"></span></p>
+  <p><strong>Email:</strong> <span id="showEmail"></span></p>
+  <p><strong>Message:</strong></p>
+  <div class="message-box" id="showMessage"></div>
+
+  <a href="./index.html" class="back-btn">Back to Join</a>
+</div>
+
+<script>
+document.getElementById("showName").textContent = localStorage.getItem("joinName");
+document.getElementById("showEmail").textContent = localStorage.getItem("joinEmail");
+document.getElementById("showMessage").textContent = localStorage.getItem("joinMessage");
+
+localStorage.removeItem("joinName");
+localStorage.removeItem("joinEmail");
+localStorage.removeItem("joinMessage");
+</script>
+</body>
+</html>

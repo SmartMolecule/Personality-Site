@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Result</title>
+  <link rel="icon" href="./favicon.png">
+</head>
+<style>
+    body {
+  margin: 0;
+  font-family: sans-serif;
+  background: linear-gradient(135deg, #f12f6a, #4766ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.result-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.result-card {
+  background: white;
+  width: 400px;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.result-card h2 {
+  margin-bottom: 25px;
+  color: #4766ff;
+}
+
+.result-card p {
+  margin: 10px 0;
+  color: #444;
+}
+
+.message-box {
+  background: #f5f7fa;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 10px;
+  color: #333;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 10px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  background: linear-gradient(to right, #f12f6a, #4766ff);
+  color: white;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<body>
+
+  <div class="result-container">
+    <div class="result-card">
+      <h2>Message Received ✅</h2>
+
+      <p><strong>Name:</strong> <span id="showName"></span></p>
+      <p><strong>Email:</strong> <span id="showEmail"></span></p>
+      <p><strong>Message:</strong></p>
+      <div class="message-box" id="showMessage"></div>
+
+      <a href="./index.html" class="back-btn">Back to Contact</a>
+    </div>
+  </div>
+
+  <script>// give information localStorage
+const name = localStorage.getItem("contactName");
+const email = localStorage.getItem("contactEmail");
+const message = localStorage.getItem("contactMessage");
+
+//  In-page display
+document.getElementById("showName").textContent = name;
+document.getElementById("showEmail").textContent = email;
+document.getElementById("showMessage").textContent = message;
+
+// clear data after dusplay
+localStorage.removeItem("contactName");
+localStorage.removeItem("contactEmail");
+localStorage.removeItem("contactMessage");
+</script>
+
+</body>
+</html>
+

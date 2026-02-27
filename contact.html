@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Me</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style-menu.css">
+  <link rel="icon" href="./favicon.png">
+</head>
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#f5f7fa;
+}
+
+.contact{
+  padding:100px 10%;
+  text-align:center;
+}
+
+.contact h2{
+  font-size:40px;
+}
+
+.contact h2 span{
+  color:#4766ff;
+}
+
+.subtitle{
+  margin-bottom:50px;
+  color:#555;
+}
+
+.contact-content{
+  display:flex;
+  justify-content:space-between;
+  gap:50px;
+  flex-wrap:wrap;
+}
+
+.contact-info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.info-card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.info-card:hover{
+  transform:translateY(-5px);
+}
+
+.contact-form{
+  flex:1;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:12px;
+  border-radius:10px;
+  border:2px solid #ddd;
+  font-size:15px;
+  outline:none;
+  transition:0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  border-color:#4766ff;
+}
+
+.contact-form button{
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(to right,#f12f6a,#4766ff);
+  color:white;
+  transition:0.3s;
+}
+
+.contact-form button:hover{
+  transform:translateY(-3px);}
+  </style>
+<body>
+
+  <section class="contact">
+    <div class="contact-container">
+
+      <h2>Contact <span>Me</span></h2>
+      <p class="subtitle">Let’s build something amazing together 🚀</p>
+
+      <div class="contact-content">
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+
+          <div class="info-card">
+            <h3>Email</h3>
+            <p>abolfazl@email.com</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Phone</h3>
+            <p>+98 458 856 258</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Location</h3>
+            <p>Iran</p>
+          </div>
+
+        </div>
+
+        <!-- Contact Form -->
+        <form class="contact-form" id="contactForm">
+
+          <input type="text" id="contactName" placeholder="Your Name" required>
+          <input type="email" id="contactEmail" placeholder="Your Email" required>
+          <textarea id="contactMessage" rows="4" placeholder="Your Message" required></textarea>
+
+          <button type="submit">Send Message</button>
+
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+
+  e.preventDefault(); // prevent page refresh 
+
+  const name = document.getElementById("contactName").value;
+  const email = document.getElementById("contactEmail").value;
+  const message = document.getElementById("contactMessage").value;
+
+  // save information 
+  localStorage.setItem("contactName", name);
+  localStorage.setItem("contactEmail", email);
+  localStorage.setItem("contactMessage", message);
+
+  //  move to the result page 
+  window.location.href = "contact-result.html";
+
+});</script>
+</body>
+</html>

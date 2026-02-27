@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Us</title>
+  <link rel="icon" href="./favicon.png">
+</head>
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#f5f7fa;
+}
+
+.join{
+  padding:100px 10%;
+  text-align:center;
+}
+
+.join h2{
+  font-size:40px;
+}
+
+.join h2 span{
+  color:#4766ff;
+}
+
+.join-subtitle{
+  margin-bottom:40px;
+  color:#555;
+}
+
+.join-form{
+  max-width:600px;
+  margin:auto;
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.join-form input,
+.join-form textarea{
+  padding:12px;
+  border-radius:10px;
+  border:2px solid #ddd;
+  font-size:15px;
+  outline:none;
+  transition:0.3s;
+}
+
+.join-form input:focus,
+.join-form textarea:focus{
+  border-color:#4766ff;
+}
+
+.join-form button{
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(to right,#f12f6a,#4766ff);
+  color:white;
+  transition:0.3s;
+}
+
+.join-form button:hover{
+  transform:translateY(-3px);}
+  </style>
+
+<body>
+
+<section class="join">
+  <div class="join-container">
+
+    <h2>Join <span>Us</span></h2>
+    <p class="join-subtitle">Become part of something great 🚀</p>
+
+    <form class="join-form" id="joinForm">
+
+      <input type="text" id="joinName" placeholder="Your Name" required>
+      <input type="email" id="joinEmail" placeholder="Your Email" required>
+      <textarea id="joinMessage" rows="4" placeholder="Why do you want to join?" required></textarea>
+
+      <button type="submit">Submit</button>
+
+    </form>
+
+  </div>
+</section>
+
+<script>
+document.getElementById("joinForm").addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  localStorage.setItem("joinName", document.getElementById("joinName").value);
+  localStorage.setItem("joinEmail", document.getElementById("joinEmail").value);
+  localStorage.setItem("joinMessage", document.getElementById("joinMessage").value);
+
+  window.location.href = "join us-result.html";
+
+});
+</script>
+</body>
+</html>
